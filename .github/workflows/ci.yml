@@ -1,0 +1,23 @@
+name: ci
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  host:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install Python tooling
+        run: pip install -r host/requirements.txt
+      - name: C unit tests
+        run: make c-test
+      - name: Python tests
+        run: pytest host/tests -q
+
+# CI is expected to be red until tasks T01–T10 are implemented. See README
+# and docs/PLAN.md. Never disable a step to make it pass.

@@ -1,0 +1,5 @@
+#!/bin/sh
+# Deliberately broken release: signature is valid, runtime health is not.
+# Used for the automatic-rollback demo (integration S4).
+echo "selftest: failing on purpose" >&2
+exit 1

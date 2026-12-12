@@ -1,0 +1,6 @@
+#!/bin/sh
+HERE=$(CDPATH= cd -- "$(dirname -- "$0")/.." && pwd)
+while :; do
+    printf 'demoapp version %s (broken release)\n' "$(cat "$HERE/VERSION")"
+    sleep 1
+done

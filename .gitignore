@@ -1,0 +1,33 @@
+# Build artifacts
+build/
+*.o
+*.a
+*.d
+*.so
+
+# Python
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+
+# Local secrets and generated bundles
+*.key
+!.gitkeep
+bundles/
+*.tsb
+!firmware/lib/test/fixtures/*.tsb
+*.qcow2
+*.img
+*.tar
+
+# Editor / OS noise
+.DS_Store
+*.swp
+.idea/
+.vscode/
+
+# QNX / deployment scratch
+deploy/
+backup-*.img
