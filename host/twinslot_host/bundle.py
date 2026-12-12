@@ -9,8 +9,13 @@ from __future__ import annotations
 import hashlib
 import json
 import os
+import re
 import struct
+from datetime import datetime, timezone
 from pathlib import Path
+
+from cryptography.hazmat.primitives import serialization
+from cryptography.hazmat.primitives.asymmetric.ed25519 import Ed25519PrivateKey
 
 MAGIC = b"TSB1"
 FORMAT_VERSION = 1
@@ -36,17 +41,30 @@ def canonical_json(obj: dict) -> bytes:
     Must match:
       json.dumps(obj, sort_keys=True, separators=(",", ":"), ensure_ascii=False)
     """
-    raise NotImplementedError("T04: implement canonical_json")
+    return json.dumps(
+        obj, sort_keys=True, separators=(",", ":"), ensure_ascii=False
+    ).encode("utf-8")
 
 
 def manifest_hash(manifest: dict) -> bytes:
     """SHA-512 over the canonical manifest bytes (32/64 bytes, no hex)."""
-    raise NotImplementedError("T04: implement manifest_hash")
+    return hashlib.sha512(canonical_json(manifest)).digest()
 
 
 def key_id(pubkey: bytes) -> bytes:
     """First 8 bytes of SHA-512(pubkey)."""
-    raise NotImplementedError("T04: implement key_id")
+    return hashlib.sha512(pubkey).digest()[:8]
+
+
+_SEMVER_RE = re.compile(r"^[0-9]+\.[0-9]+\.[0-9]+$")
+
+
+def _semver_tuple(version: str) -> tuple[int, int, int]:
+    """Parse a strict x.y.z version; raise BundleError on anything else."""
+    if not isinstance(version, str) or not _SEMVER_RE.match(version):
+        raise BundleError("BAD_VERSION", f"invalid semver: {version!r}")
+    major, minor, patch = (int(part) for part in version.split("."))
+    return (major, minor, patch)
 
 
 def keygen(seed: bytes | None = None) -> dict:
@@ -56,7 +74,19 @@ def keygen(seed: bytes | None = None) -> dict:
     (32 bytes), the result is deterministic; this is how test fixtures are
     generated. Production callers pass seed=None.
     """
-    raise NotImplementedError("T04: implement keygen")
+    if seed is None:
+        seed = os.urandom(32)
+    if len(seed) != 32:
+        raise BundleError("BAD_SEED", f"seed must be 32 bytes, got {len(seed)}")
+    private = Ed25519PrivateKey.from_private_bytes(seed)
+    public = private.public_key().public_bytes(
+        serialization.Encoding.Raw, serialization.PublicFormat.Raw
+    )
+    return {
+        "seed_hex": seed.hex(),
+        "public_key_hex": public.hex(),
+        "key_id_hex": key_id(public).hex(),
+    }
 
 
 def build_manifest(
@@ -77,7 +107,31 @@ def build_manifest(
     invalid semver, version <= min_version, unsupported slot_kind, or
     oversize payload.
     """
-    raise NotImplementedError("T04: implement build_manifest")
+    if len(payload) > PAYLOAD_MAX:
+        raise BundleError("PAYLOAD_TOO_LARGE", f"{len(payload)} > {PAYLOAD_MAX}")
+    if slot_kind != "dir":
+        raise BundleError("BAD_SLOT_KIND", f"unsupported slot_kind: {slot_kind!r}")
+    ver = _semver_tuple(version)
+    floor = _semver_tuple(min_version)
+    if ver <= floor:
+        raise BundleError(
+            "BAD_VERSION", f"version {version} must be > min_version {min_version}"
+        )
+    if created is None:
+        created = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+    return {
+        "format": FORMAT_VERSION,
+        "product": product,
+        "version": version,
+        "min_version": min_version,
+        "hw": hw,
+        "slot_kind": slot_kind,
+        "payload_name": "payload.tar",
+        "payload_size": len(payload),
+        "payload_sha512": hashlib.sha512(payload).hexdigest(),
+        "created": created,
+        "key_id": key_id_hex,
+    }
 
 
 def pack(payload: bytes, manifest: dict, seed: bytes, out_path: Path) -> None:

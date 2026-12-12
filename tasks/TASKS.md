@@ -45,7 +45,7 @@ in the test file.
 
 ## M1 — Portable core (Sat Dec 12)
 
-### [ ] T04 — Bundle: canonical manifest + keygen · deps: none · ~2 h
+### [x] T04 — Bundle: canonical manifest + keygen · deps: none · ~2 h
 **Files:** `host/twinslot_host/bundle.py`, `host/tests/test_bundle.py` (read-only).
 **Steps:** implement `canonical_json`, `manifest_hash`, `build_manifest`,
 `key_id`, `keygen` (deterministic test mode) per `skills/host-tools/SKILL.md`
