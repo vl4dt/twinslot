@@ -30,7 +30,7 @@ static int io_read(resmgr_context_t *ctp, io_read_t *msg, RESMGR_OCB_T *ocb)
     if (st != EOK) return st;
     if (msg->i.nbytes == 0) return EOK;
 
-    char buf[2048];
+    char buf[8192];
     int len = (ocb->attr == &attr_history) ? build_history(buf, sizeof buf, 50)
                                             : build_status(buf, sizeof buf);
     if (ocb->offset >= (off_t)len) return EOK;              /* EOF */

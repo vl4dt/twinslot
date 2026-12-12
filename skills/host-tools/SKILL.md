@@ -71,9 +71,15 @@ python host/tools/tsb.py inspect 2.0.0.tsb
 - `Transport` protocol: `copy(host, local, remote)`, `run(host, argv) -> (rc, out)`.
 - `SshTransport` shells out with `subprocess.run([...], check=False)` — list
   args only, never `shell=True`.
-- `LocalTransport` for tests (in-memory).
-- Rollout algorithm: canary first; on failure stop all remaining; `--max-parallel`
-  honored; every host result recorded; exit 1 if any failed.
+- `copy` raises on a transport error; `run` returns a non-zero rc instead.
+  `rollout` catches both and marks that host failed.
+- `LocalTransport` for tests records `calls` (`(host, "copy"|"run")`),
+  `files` (`(host, remote_path) -> local_path`), and `commands`
+  (`(host, attempt_index) -> argv`). `fail_hosts` makes every operation on
+  those hosts fail.
+- Rollout algorithm: canary first; on failure stop all remaining; every
+  attempted host gets a `HostResult`; hosts not attempted are omitted.
+  `--max-parallel` is accepted but v1 runs sequentially.
 
 ## Testing rules
 

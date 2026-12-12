@@ -48,8 +48,10 @@ slot/state changes.
 
 ### FR-2 Staging
 On successful verification, `otad` extracts the payload into the **inactive**
-slot directory via a temp path, then atomically renames it into place.
-The active slot directory is never opened for write during staging.
+slot directory via a temp path, then atomically renames it into place. If the
+inactive slot already holds an older version, it is removed after the new tree
+is fully extracted and fsync'd, immediately before the rename. The active slot
+directory is never opened for write during staging.
 A power cut during staging must leave: active slot intact, stager temp garbage
 cleaned or ignored on next boot, journal showing `STAGE_ABORT` if incomplete.
 
@@ -72,7 +74,9 @@ protocol (FORMATS §4). A power cut during state write must leave one valid copy
    → rollback (FR-6). Else journal `BOOT_TRY`.
 3. Run the slot's selftest: execute `<slot>/bin/selftest` with a 10 s timeout.
 4. Pass → set `active_slot = trial_slot`, clear trial, journal `BOOT_CONFIRMED`.
-5. Fail → journal `SELFTEST_FAIL`; keep trial; the next boot counts again.
+5. Fail → journal `SELFTEST_FAIL`; keep trial; reboot after 2 s so the next
+   boot counts again. Reboot is part of the trial contract: without it the
+   device would sit on the old slot and never reach the rollback limit.
 6. Start `otad` in the background from `/data/twinslot/bin/otad`.
 7. Start the demo application from the active slot.
 
@@ -174,8 +178,9 @@ active: A version 1.0.0 (trial B cleared)
 
 ## 7. Demo application
 
-`demoapp` (target) prints a version banner every second and exposes a health
-endpoint/file. Its version comes from `/data/twinslot/slots/<active>/VERSION`.
+`demoapp` (target) prints a version banner every second and writes
+`/data/demoapp.version`. Its version comes from
+`/data/twinslot/slots/<active>/VERSION`.
 It exists so the demo can show "before vs after" without a GUI.
 
 Acceptance: after update + reboot, `demoapp` prints `version 2.0.0`; after

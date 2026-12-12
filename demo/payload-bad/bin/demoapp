@@ -1,6 +1,8 @@
 #!/bin/sh
 HERE=$(CDPATH= cd -- "$(dirname -- "$0")/.." && pwd)
+VERSION=$(cat "$HERE/VERSION")
+printf '%s (broken release)\n' "$VERSION" > /data/demoapp.version
 while :; do
-    printf 'demoapp version %s (broken release)\n' "$(cat "$HERE/VERSION")"
+    printf 'demoapp version %s (broken release)\n' "$VERSION"
     sleep 1
 done

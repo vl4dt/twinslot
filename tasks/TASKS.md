@@ -109,9 +109,10 @@ fixed-format text; `echo rollback > control` returns EOK.
 
 ### [ ] T12 — Staging engine · deps: T09, T11 · ~3 h
 **Files:** `firmware/target/otad/stage.c`.
-**Steps:** verify bundle → extract payload tar into `staging/<slot>.tmp`
-(validate tar entry names first) → fsync files+dir → rename to `slots/<slot>`
-→ journal STAGE_BEGIN/OK/ABORT; wipe `staging/` on startup.
+**Steps:** follow `skills/staging/SKILL.md` exactly: verify bundle → extract
+payload tar into `staging/<slot>.tmp` after validating entry names → fsync →
+remove stale inactive slot → rename → journal STAGE_BEGIN/OK/ABORT; wipe
+`staging/` on startup.
 **Accept:** integration S1 staging steps work on QEMU (manual runbook ok).
 **Commit:** `feat(otad): T12 staging`
 
@@ -126,10 +127,10 @@ match a manual table.
 ### [ ] T14 — Boot check + hook · deps: T02, T10, T12 · ~3 h
 **Files:** `firmware/target/bootcheck/main.c`, `firmware/target/demoapp/main.c`,
 `scripts/provision-boot-hook.sh`.
-**Steps:** implement SPEC FR-5; install hook per BOOTCHAIN; wipe staging;
-seed slot A from `demo/payload-1.0.0` if absent; start `otad` in the
-background, then `demoapp` from the active slot (or exec the shell app from
-`demo/`).
+**Steps:** implement SPEC FR-5 (including the 2 s reboot on selftest failure);
+install hook per BOOTCHAIN; wipe staging; seed slot A from
+`demo/payload-1.0.0` if absent; start `otad` in the background, then `demoapp`
+from the active slot (or exec the shell app from `demo/`).
 **Accept:** 3 reboots → BOOT_TRY/BOOT_CONFIRMED sequence per SPEC; manual
 `kill -9` during selftest still boots.
 **Commit:** `feat(bootcheck): T14 boot hook`

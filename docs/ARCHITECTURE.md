@@ -68,8 +68,9 @@ maps error codes to exit codes (FORMATS §7). No direct filesystem access to
 
 ### `firmware/target/demoapp/` — demo application
 Prints `demoapp version <VERSION>` every second from the active slot's
-`VERSION` file. The shell version in `demo/payload-*/bin/demoapp` is enough for
-the video; a compiled variant is optional.
+`VERSION` file and writes `/data/demoapp.version`. The shell version in
+`demo/payload-*/bin/demoapp` is enough for the video; a compiled variant is
+optional.
 
 ### `firmware/target/bootcheck/` — boot hook
 1. `state_load()` → if invalid, fresh state + journal `RECOVERY`.
@@ -77,8 +78,8 @@ the video; a compiled variant is optional.
    `trial_boots > max` → rollback, save, journal `ROLLBACK`, start demoapp.
 3. Run `<active slot>/bin/selftest` with 10 s timeout (fork + waitpid + alarm).
 4. Pass → active=trial (if trial), clear trial, save, journal `BOOT_CONFIRMED`.
-   Fail → journal `SELFTEST_FAIL`, leave trial set.
-5. `execv(<active slot>/bin/demoapp)` (or `system` if args needed).
+   Fail → journal `SELFTEST_FAIL`, leave trial set, reboot after 2 s.
+5. Start `otad`, then `execv(<active slot>/bin/demoapp)`.
 `bootcheck` must complete in < 15 s or rollback to keep the boot bounded.
 
 ### `host/` — Python tooling
@@ -123,7 +124,8 @@ is selected at build time and does not change the bundle format.
 | Power cut during bundle copy to inbox | partial file ignored; no journal record |
 | Power cut during verify | no persistent change; `VERIFY_FAIL` may be missing (acceptable) |
 | Power cut during extraction | `staging/` garbage wiped at next boot; active intact |
-| Power cut during slot rename | temp+rename atomic on QNX6; one of old/new visible |
+| Power cut while removing stale inactive slot | active slot untouched; inactive may be absent; next update retries |
+| Power cut during slot rename | temp+rename atomic on QNX6; old removed or new complete, never mixed |
 | Power cut during state save | one of the two copies is valid; load picks highest seq |
 | Power cut during reboot into trial | trial boot counter increments on next boot |
 | Trial selftest fails N times | automatic rollback to previous slot |

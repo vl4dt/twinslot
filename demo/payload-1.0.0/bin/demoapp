@@ -1,7 +1,9 @@
 #!/bin/sh
 # Demo application: prints the version of the slot it was started from.
 HERE=$(CDPATH= cd -- "$(dirname -- "$0")/.." && pwd)
+VERSION=$(cat "$HERE/VERSION")
+printf '%s\n' "$VERSION" > /data/demoapp.version
 while :; do
-    printf 'demoapp version %s\n' "$(cat "$HERE/VERSION")"
+    printf 'demoapp version %s\n' "$VERSION"
     sleep 1
 done
