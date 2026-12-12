@@ -66,6 +66,11 @@ Opens `/dev/twinslot/{status,history,control}`, formats output per SPEC §6,
 maps error codes to exit codes (FORMATS §7). No direct filesystem access to
 `/data/twinslot` (keeps one owner of state: otad).
 
+### `firmware/target/demoapp/` — demo application
+Prints `demoapp version <VERSION>` every second from the active slot's
+`VERSION` file. The shell version in `demo/payload-*/bin/demoapp` is enough for
+the video; a compiled variant is optional.
+
 ### `firmware/target/bootcheck/` — boot hook
 1. `state_load()` → if invalid, fresh state + journal `RECOVERY`.
 2. If trial: increment `trial_boots`, save, journal `BOOT_TRY`; if
@@ -91,10 +96,10 @@ tests; fleet tests use a `LocalTransport` fake.
 
 1. QNX boots from the stock QSTI IFS (unchanged).
 2. Provisioned boot hook runs `bootcheck` (mechanism per `docs/BOOTCHAIN.md`).
-3. `bootcheck` validates/settles state, runs selftest, starts `demoapp` from
-   the active slot. The boot hook path never contains slot-specific code —
+3. `bootcheck` validates/settles state, runs selftest, starts `otad` in the
+   background, then starts `demoapp` from the active slot. The boot hook path
+   never contains slot-specific code —
    it only knows `/data/twinslot/bin/bootcheck`.
-4. `otad` starts (from the boot hook or manually during development).
 
 This keeps the OS image immutable while still updating the device's software
 tree. v2 (IFS backend) extends the same logic to whole-OS images; the backend
@@ -138,8 +143,8 @@ is selected at build time and does not change the bundle format.
 | Target | Toolchain | Output |
 |---|---|---|
 | host tests | `gcc` | `build/host/libtwinslot.a`, `build/host/test_*` |
-| QEMU QSTI | `qcc -Vgcc_ntox86_64` | `build/x86_64/{otad,otactl,bootcheck,demoapp}` |
-| RPi4 QSTI | `qcc -Vgcc_ntoaarch64le` | `build/aarch64/{...}` |
+| QEMU QSTI | `qcc -Vgcc_ntox86_64` | `build/x86_64/bin/{otad,otactl,bootcheck,demoapp}` |
+| RPi4 QSTI | `qcc -Vgcc_ntoaarch64le` | `build/aarch64/bin/{...}` |
 
 Cross-build environment: `scripts/qnx-env.sh` (sourced). Host build never
 requires QNX.

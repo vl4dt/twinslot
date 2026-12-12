@@ -162,6 +162,7 @@ Load protocol:
 
 ```
 /data/twinslot/
+├── bin/                   target binaries (bootcheck, otad, otactl)
 ├── journal.log            journal (§3)
 ├── state.a, state.b       state (§4)
 ├── slots/

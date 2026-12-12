@@ -73,7 +73,8 @@ protocol (FORMATS §4). A power cut during state write must leave one valid copy
 3. Run the slot's selftest: execute `<slot>/bin/selftest` with a 10 s timeout.
 4. Pass → set `active_slot = trial_slot`, clear trial, journal `BOOT_CONFIRMED`.
 5. Fail → journal `SELFTEST_FAIL`; keep trial; the next boot counts again.
-6. Start the demo application from the active slot.
+6. Start `otad` in the background from `/data/twinslot/bin/otad`.
+7. Start the demo application from the active slot.
 
 ### FR-6 Rollback
 On rollback: `active_slot` returns to the previous slot, trial cleared, journal
@@ -134,13 +135,19 @@ produce a `BOOT_TRY` journal entry.
 device: twinslot-demo
 active: B version 2.0.0
 trial: none
+update: idle
 journal: 42 records, last seq 42
 state: healthy
 ```
 
+`update` is one of `idle`, `verifying`, `staging`, `activating`, `failed`.
+`--wait` polls until `activating` (success, exit 0) or `failed` (exit 7) or
+the timeout (exit 5). The daemon sets `failed` only for errors that happen
+after the control write was accepted.
+
 `otactl status --json`:
 ```json
-{"device":"twinslot-demo","active":"B","version":"2.0.0","trial":null,"trial_boots":0,"max_trial_boots":3,"journal_records":42,"healthy":true}
+{"device":"twinslot-demo","active":"B","version":"2.0.0","trial":null,"trial_boots":0,"max_trial_boots":3,"update":"idle","journal_records":42,"healthy":true}
 ```
 
 `otactl update --wait`:

@@ -45,6 +45,7 @@ bundle.tsb ──► otad ──► verify (Ed25519) ──► stage inactive sl
 | `docs/DEMO.md` | 3-minute demo video script |
 | `docs/DECISIONS.md` | Architecture decision records |
 | `docs/BOOTCHAIN.md` | RPi4 boot-chain findings (filled by boot-spike task) |
+| `docs/SETUP.md` | Human setup: QNX license, SDP, Pi, serial, keys |
 | `skills/` | Step-by-step procedures for the agent (also linked at `.opencode/skills`) |
 | `tasks/TASKS.md` | Granular task cards T01–T24, in build order |
 | `firmware/lib/` | Portable C library (host-testable) |

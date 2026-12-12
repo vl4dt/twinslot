@@ -22,6 +22,8 @@ Everything below the target line runs in CI (no QNX required).
 make host-test                 # C lib tests + Python tests
 make py-test                   # pytest only
 make c-test                    # C only
+make test-journal              # one C test binary (also test-crc32, test-state, ...)
+make test-bundle
 make fixtures                  # regenerate bundle fixtures (needs Python deps)
 make target TARGET=aarch64     # cross-compile for RPi4 (needs QNX SDP)
 make target TARGET=x86_64      # cross-compile for QEMU

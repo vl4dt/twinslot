@@ -38,10 +38,12 @@ qcc -V$QNX_VARIANT -std=c11 -w -O2 -Iinclude -Ifirmware/third_party/tweetnacl \
 OBJS="$OBJS $OUT/lib/tweetnacl.o"
 
 for app in otad otactl bootcheck demoapp; do
-    if [ -f "firmware/target/$app/main.c" ]; then
-        qcc $CFLAGS "firmware/target/$app/main.c" $OBJS -o "$OUT/bin/$app"
+    APP_SRCS=$(find "firmware/target/$app" -maxdepth 1 -name '*.c' 2>/dev/null | sort)
+    if [ -n "$APP_SRCS" ]; then
+        # shellcheck disable=SC2086
+        qcc $CFLAGS $APP_SRCS $OBJS -o "$OUT/bin/$app"
         echo "built $OUT/bin/$app"
     else
-        echo "skip $app (firmware/target/$app/main.c not implemented yet)"
+        echo "skip $app (no firmware/target/$app/*.c yet)"
     fi
 done

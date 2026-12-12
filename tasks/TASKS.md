@@ -127,7 +127,9 @@ match a manual table.
 **Files:** `firmware/target/bootcheck/main.c`, `firmware/target/demoapp/main.c`,
 `scripts/provision-boot-hook.sh`.
 **Steps:** implement SPEC FR-5; install hook per BOOTCHAIN; wipe staging;
-start `demoapp` from the active slot (or exec the shell app from `demo/`).
+seed slot A from `demo/payload-1.0.0` if absent; start `otad` in the
+background, then `demoapp` from the active slot (or exec the shell app from
+`demo/`).
 **Accept:** 3 reboots → BOOT_TRY/BOOT_CONFIRMED sequence per SPEC; manual
 `kill -9` during selftest still boots.
 **Commit:** `feat(bootcheck): T14 boot hook`
@@ -147,6 +149,7 @@ start `demoapp` from the active slot (or exec the shell app from `demo/`).
 **Commit:** `test(chaos): T16 qemu power cuts`
 
 ### [ ] T17 — RPi4 happy path · deps: T15, T02 · ~2 h
+**Files:** `scripts/deploy.sh` (replace the stub).
 **Steps:** flash, provision hook, deploy, run S1 on hardware.
 **Accept:** version 2.0.0 running on RPi4; journal captured.
 **Commit:** `test(rpi): T17 hardware happy path`
