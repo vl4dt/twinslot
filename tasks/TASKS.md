@@ -44,19 +44,22 @@ in the test file.
 ### [ ] T04 — Bundle: canonical manifest + keygen · deps: none · ~2 h
 **Files:** `host/twinslot_host/bundle.py`, `host/tests/test_bundle.py` (read-only).
 **Steps:** implement `canonical_json`, `manifest_hash`, `build_manifest`,
-`key_id`, `keygen` (deterministic test mode). Follow FORMATS §2.1.
+`key_id`, `keygen` (deterministic test mode) per `skills/host-tools/SKILL.md`
+and FORMATS §2.1.
 **Accept:** `pytest host/tests/test_bundle.py -q -k "canon or keygen"` green.
 **Commit:** `feat(bundle): T04 manifest + keygen`
 
 ### [ ] T05 — Bundle: pack/verify · deps: T04 · ~2 h
-**Steps:** implement `pack`, `verify`, `inspect`; all rejection rules in
-FORMATS §1 + SPEC FR-1; `BundleError` with reason codes.
+**Steps:** implement `pack`, `verify`, `inspect`, `check_version` per
+`skills/host-tools/SKILL.md`; all rejection rules in FORMATS §1 + SPEC FR-1;
+`BundleError` with reason codes.
 **Accept:** `pytest host/tests/test_bundle.py -q` green (all cases).
 **Commit:** `feat(bundle): T05 pack and verify`
 
 ### [ ] T06 — Fixtures + trusted key generation · deps: T05 · ~45 min
-**Steps:** create `scripts/gen-fixtures.sh` and `scripts/gen-trusted-key.py`;
-generate the five fixture bundles + `trusted_key.c`; commit fixtures.
+**Steps:** implement the bodies of `scripts/gen-fixtures.py` and
+`scripts/gen-trusted-key.py` (already wired into `make fixtures`); generate
+the five fixture bundles + `trusted_key.c`; commit fixtures.
 **Accept:** `make fixtures` reproducible (same hashes on rerun);
 `firmware/lib/src/trusted_key.c` matches `fixtures/test_key.json`.
 **Commit:** `test(fixtures): T06 generate bundle fixtures`
@@ -80,9 +83,10 @@ accept truncated tail; enforce seq monotonic.
 **Files:** `include/twinslot/bundle.h`, `firmware/lib/src/bundle.c`,
 `firmware/lib/src/manifest.c`, `firmware/lib/src/version.c`,
 `firmware/lib/test/test_bundle.c`, `test_manifest.c`, `test_version.c`.
-**Steps:** parse container, verify sha512/sig/keyid/version using fixtures;
-implement `ts_manifest_get_str/u64` and `ts_version_valid/cmp`; enforce size
-caps; return `TS_E_*`.
+**Steps:** parse container, verify sha512/sig/keyid/version using fixtures
+(signature message per `skills/crypto/SKILL.md` §3); implement
+`ts_manifest_get_str/u64` and `ts_version_valid/cmp`; enforce size caps;
+return `TS_E_*`.
 **Accept:** `make test-bundle`, `make test-manifest`, `make test-version`
 green.
 **Commit:** `feat(lib): T09 bundle verify`
