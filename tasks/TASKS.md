@@ -32,7 +32,7 @@ message or `BLOCKERS.md` entry.
 reboots produced evidence; chosen mechanism has an exact provisioning command.
 **Commit:** `docs(boot): T02 boot chain findings`
 
-### [ ] T03 — Vendor crypto + verify Ed25519 · deps: none · ~1 h
+### [x] T03 — Vendor crypto + verify Ed25519 · deps: none · ~1 h
 **Goal:** prove TweetNaCl works on host and matches RFC 8032.
 **Files:** `firmware/third_party/tweetnacl/{tweetnacl.c,tweetnacl.h}` (vendored),
 `firmware/lib/src/ed25519_verify.c`, `firmware/lib/test/test_ed25519.c`.
