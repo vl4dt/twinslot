@@ -83,10 +83,12 @@ This repo is prepared for a small local model (for example
 `unsloth/Qwen4-35B-A3B-GGUF:UD-Q3_K_XL`) with a larger model unblocking it.
 
 1. Open the repo root in OpenCode and select the small model.
-2. Start every session with: **"Read AGENTS.md, then do the next unchecked task
-   in tasks/TASKS.md. One task, one commit, push when green."**
+2. Paste the matching prompt from [`PROMPTS.md`](PROMPTS.md) into a fresh
+   session. The first-session prompt covers the QNX-blocked start.
 3. The agent must stop after ~2 hours on one task and append to `BLOCKERS.md`.
 4. The larger model reviews the commit, resolves the blocker, and clears it.
+
+`PROMPTS.md` also has the continue-session, QNX-ready, and reviewer prompts.
 
 Project skills are available both at `skills/` and through the native
 `.opencode/skills` link. `AGENTS.md` is the contract; `tasks/TASKS.md` is the
