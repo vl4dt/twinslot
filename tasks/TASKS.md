@@ -53,7 +53,7 @@ and FORMATS §2.1.
 **Accept:** `pytest host/tests/test_bundle.py -q -k "canon or keygen"` green.
 **Commit:** `feat(bundle): T04 manifest + keygen`
 
-### [ ] T05 — Bundle: pack/verify · deps: T04 · ~2 h
+### [x] T05 — Bundle: pack/verify · deps: T04 · ~2 h
 **Steps:** implement `pack`, `verify`, `inspect`, `check_version` per
 `skills/host-tools/SKILL.md`; all rejection rules in FORMATS §1 + SPEC FR-1;
 `BundleError` with reason codes.
