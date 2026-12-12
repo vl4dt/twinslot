@@ -13,7 +13,7 @@ T02 and everything from T11 onward waits for QNX. Do not skip a task's tests.
 
 ## M0 — Foundations (Fri Dec 11)
 
-### [ ] T01 — Verify build environment · deps: none · ~45 min
+### [x] T01 — Verify build environment · deps: none · ~45 min
 **Goal:** prove the host toolchain works and the repo builds.
 **Steps:**
 1. `python3 -m venv .venv && . .venv/bin/activate && pip install -r host/requirements.txt`
