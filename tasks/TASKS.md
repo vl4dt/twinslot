@@ -5,6 +5,10 @@ Estimates assume a smaller model + human review.
 
 Legend: `[ ]` todo · `[x]` done · deps in brackets.
 
+**If QNX SDP / hardware is not ready:** do T01's host checks, record the gap in
+`BLOCKERS.md`, then continue with the host-only tasks **T03 → T08 → T10**.
+T02 and everything from T11 onward waits for QNX. Do not skip a task's tests.
+
 ---
 
 ## M0 — Foundations (Fri Dec 11)

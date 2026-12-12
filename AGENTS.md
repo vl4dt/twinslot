@@ -27,6 +27,10 @@ This file is your contract. Follow it literally. Do not improvise architecture.
 - One commit per task. Do not mix tasks in one commit.
 - If a task needs more than ~2 hours of work, stop and write a `BLOCKERS.md`
   entry (template in §8) instead of hacking around it.
+- If a task is blocked by a missing external dependency (QNX SDP, Raspberry Pi,
+  network), write the `BLOCKERS.md` entry, commit it, and move to the next
+  task whose dependencies are satisfied. Never mark a blocked task `[x]` and
+  never fake its acceptance evidence.
 
 ## 3. Hard rules
 
