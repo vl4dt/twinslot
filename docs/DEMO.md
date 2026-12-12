@@ -18,7 +18,7 @@ running on the device it was built for. Target length: **2:40**.
 | 0:25–0:40 | Solution diagram | Animated A/B slots, journal, rollback loop | "TwinSlot stages a signed update into the inactive slot, journals every step, and only switches after the new version proves itself." |
 | 0:40–1:10 | **Happy path** | Terminal + Pi LEDs: `otactl update --wait`; verify/stage/activate transcripts; reboot; `demoapp` prints 2.0.0 | "Signed bundle verified. Staged to slot B. Trial boot confirmed. The fleet is now on 2.0.0." |
 | 1:10–1:45 | **POWER CUT** | Hand unplugs the Pi mid-write (countdown overlay); plug back; boot; `otactl history` shows ABORT; `demoapp` prints 1.0.0 | "Now the part every embedded engineer fears: power loss during an update. Watch. The device boots the untouched slot — zero corruption, full audit trail." |
-| 1:45–2:10 | **Bad update rollback** | `selftest` fails; 3 boots; automatic rollback; history shows SELFTEST_FAIL ×3 + ROLLBACK | "A bad release that passes signature checks but fails self-test is rolled back automatically. No truck roll." |
+| 1:45–2:10 | **Bad update rollback** | `selftest` fails 3×; next boot rolls back automatically; history shows SELFTEST_FAIL ×3 + ROLLBACK | "A bad release that passes signature checks but fails self-test is rolled back automatically. No truck roll." |
 | 2:10–2:35 | **Fleet** | `fleetctl rollout` across 4 Pis; one host rolls back; table converges | "One command updates a fleet, with canary and automatic abort." |
 | 2:35–2:55 | Close | Repo URL, license, evidence export | "Signed, crash-proof, auditable updates for QNX. TwinSlot — open source." |
 | 2:55–3:00 | End card | QNX logo, "Built for QNX 8.0 on Raspberry Pi 4" | — |

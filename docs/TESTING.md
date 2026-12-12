@@ -90,8 +90,9 @@ All scenarios run on QEMU first; S1, S2, S6 repeat on RPi4.
 
 ### S4 — Bad update rollback
 1. Build bundle with selftest exit 1 (script in payload).
-2. Update → reboot. **Pass:** after `max_trial_boots` (3) boots, active returns
-   to A/1.0.0; journal has 3× `SELFTEST_FAIL` + `ROLLBACK`.
+2. Update → reboot. **Pass:** after 3 failed selftests (rollback happens on the
+   4th boot), active returns to A/1.0.0; journal has 3× `SELFTEST_FAIL` +
+   `ROLLBACK`.
 
 ### S5 — Corrupted bundle rejection
 1. Flip a byte in payload; `otactl update` → **Pass:** exit 4, journal

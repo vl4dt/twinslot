@@ -38,9 +38,12 @@ def build_manifest(payload: bytes, *, version: str, min_version: str,
                    product: str, hw: str, slot_kind: str,
                    created: str | None = None, key_id_hex: str = "") -> dict
 def key_id(pubkey: bytes) -> bytes                  # sha512(pub)[:8]
-def pack(payload: bytes, manifest: dict, private_key, out_path: Path) -> None
+def keygen(seed: bytes | None = None) -> dict       # {"seed_hex","public_key_hex","key_id_hex"}
+def pack(payload: bytes, manifest: dict, seed: bytes, out_path: Path) -> None
 def verify(path: Path, pubkey: bytes) -> dict       # returns manifest; raises BundleError
 def inspect(path: Path) -> dict                     # header + manifest, no verify
+def check_version(manifest: dict, current_version: str | None) -> None
+def load_keyfile(path: Path) -> dict
 class BundleError(Exception): ...
 ```
 
@@ -48,7 +51,8 @@ Rules:
 - Canonical JSON must match `docs/FORMATS.md` §2.1 exactly.
 - Signature message: `DOMAIN + sha512(manifest_bytes) + sha512(payload)` (FORMATS §2.2).
 - Reject: bad magic, format != 1, trailing bytes, manifest > 64 KiB,
-  payload > 512 MiB, bad sig, key id mismatch, version < min_version.
+  payload > 512 MiB, bad sig, key id mismatch, version <= min_version.
+- `pack` takes the raw 32-byte Ed25519 **seed** (tests pass `TEST_SEED`).
 - `keygen --test` must be deterministic from a fixed seed stored in the
   fixture JSON (for committed fixtures only).
 

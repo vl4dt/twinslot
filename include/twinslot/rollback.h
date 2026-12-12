@@ -20,10 +20,13 @@ typedef enum {
 void ts_rollback_on_trial_boot(ts_state_t *s);
 
 /* Pure decision, evaluated AFTER ts_rollback_on_trial_boot:
- *   trial == NONE                  -> NONE
- *   trial_boots >= max_trial_boots -> ROLLBACK   (decision precedes selftest)
- *   outcome == OK                  -> CONFIRM
- *   outcome == SELFTEST_FAIL       -> SELFTEST_FAIL
+ *   trial == NONE                   -> NONE
+ *   trial_boots > max_trial_boots   -> ROLLBACK   (decision precedes selftest)
+ *   outcome == OK                   -> CONFIRM
+ *   outcome == SELFTEST_FAIL        -> SELFTEST_FAIL
+ *
+ * With max_trial_boots = 3, boots 1..3 may each attempt the selftest; the
+ * fourth boot rolls back without running it.
  */
 ts_action_t ts_rollback_step(const ts_state_t *s, ts_boot_outcome_t outcome);
 

@@ -10,7 +10,7 @@ All target crypto is vendored TweetNaCl. Never link OpenSSL (ADR-002).
 ## 1. Ed25519 verification wrapper
 
 TweetNaCl verifies a *signed message*: `sm = signature(64) || message`.
-Our bundle message is 149 bytes (`21 + 64 + 64`); cap the wrapper at 256.
+Our bundle message is 147 bytes (`19 + 64 + 64`); cap the wrapper at 256.
 
 ```c
 #include <string.h>
@@ -51,12 +51,13 @@ crypto_hash(digest, data, (unsigned long long)len);   /* SHA-512 */
 ## 3. Bundle signature message (FORMATS §2.2)
 
 ```c
-static const uint8_t DOMAIN[21] = "TWINSLOT-BUNDLE-V1";  /* includes NUL */
+/* "TWINSLOT-BUNDLE-V1" is 18 chars; sizeof includes the NUL = 19 bytes. */
+static const uint8_t DOMAIN[] = "TWINSLOT-BUNDLE-V1";
 
-uint8_t msg[21 + 64 + 64];
+uint8_t msg[sizeof DOMAIN + 64 + 64];
 memcpy(msg, DOMAIN, sizeof DOMAIN);
-crypto_hash(msg + 21, manifest_bytes, manifest_len);
-crypto_hash(msg + 85, payload_bytes, payload_len);
+crypto_hash(msg + sizeof DOMAIN, manifest_bytes, manifest_len);
+crypto_hash(msg + sizeof DOMAIN + 64, payload_bytes, payload_len);
 /* ts_ed25519_verify(msg, sizeof msg, header.signature, trusted_pk) */
 ```
 

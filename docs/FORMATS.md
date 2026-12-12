@@ -75,7 +75,7 @@ trusted key disagree.
 ### 2.2 Signature message
 
 ```
-DOMAIN = b"TWINSLOT-BUNDLE-V1\x00"                  (21 bytes)
+DOMAIN = b"TWINSLOT-BUNDLE-V1\x00"                  (19 bytes)
 msg    = DOMAIN || SHA512(manifest_bytes) || SHA512(payload_bytes)
 signature = Ed25519_sign(msg)                        (64 bytes)
 ```
