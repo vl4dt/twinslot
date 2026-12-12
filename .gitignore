@@ -14,6 +14,10 @@ __pycache__/
 
 # Local secrets and generated bundles
 *.key
+keys/
+.twinslot/
+*_key.json
+!firmware/lib/test/fixtures/test_key.json
 !.gitkeep
 bundles/
 *.tsb

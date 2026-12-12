@@ -32,9 +32,9 @@ reboots produced evidence; chosen mechanism has an exact provisioning command.
 **Goal:** prove TweetNaCl works on host and matches RFC 8032.
 **Files:** `firmware/third_party/tweetnacl/{tweetnacl.c,tweetnacl.h}` (vendored),
 `firmware/lib/src/ed25519_verify.c`, `firmware/lib/test/test_ed25519.c`.
-**Steps:** implement `ts_ed25519_verify(msg,msg_len,sig,pk)` using
-`crypto_sign_open`; add the RFC 8032 test-1 vector; run `make c-test`.
-**Accept:** `make c-test` green for `test_ed25519` (other tests may still fail).
+**Steps:** follow `skills/crypto/SKILL.md` §1; the RFC 8032 vector is already
+in the test file.
+**Accept:** `make test-ed25519` green (other tests may still fail).
 **Commit:** `feat(lib): T03 ed25519 verify wrapper`
 
 ---
@@ -66,14 +66,14 @@ generate the five fixture bundles + `trusted_key.c`; commit fixtures.
 `firmware/lib/test/test_journal.c`.
 **Steps:** append/parse/rotate per FORMATS §3; CRC-32 per §3;
 accept truncated tail; enforce seq monotonic.
-**Accept:** `make c-test` green for `test_journal` + `test_crc32`.
+**Accept:** `make test-journal` and `make test-crc32` green.
 **Commit:** `feat(lib): T07 journal`
 
 ### [ ] T08 — State library · deps: T07 · ~2 h
 **Files:** `include/twinslot/state.h`, `firmware/lib/src/state.c`,
 `firmware/lib/test/test_state.c`.
 **Steps:** two-copy load/save per FORMATS §4; recovery path; CRC; seq.
-**Accept:** `make c-test` green for `test_state`.
+**Accept:** `make test-state` green.
 **Commit:** `feat(lib): T08 two-copy state`
 
 ### [ ] T09 — Bundle parser/verifier (C) · deps: T05, T06, T03 · ~3 h
@@ -83,8 +83,8 @@ accept truncated tail; enforce seq monotonic.
 **Steps:** parse container, verify sha512/sig/keyid/version using fixtures;
 implement `ts_manifest_get_str/u64` and `ts_version_valid/cmp`; enforce size
 caps; return `TS_E_*`.
-**Accept:** `make c-test` green for `test_bundle`, `test_manifest`,
-`test_version`.
+**Accept:** `make test-bundle`, `make test-manifest`, `make test-version`
+green.
 **Commit:** `feat(lib): T09 bundle verify`
 
 ### [ ] T10 — Rollback decision engine · deps: T08 · ~1.5 h
@@ -92,7 +92,7 @@ caps; return `TS_E_*`.
 `firmware/lib/test/test_rollback.c`.
 **Steps:** pure function `ts_rollback_step(state, outcome) -> action` per
 SPEC FR-5/FR-6; table-driven tests.
-**Accept:** `make c-test` green for `test_rollback`; **all M1 tests green**.
+**Accept:** `make test-rollback` green; **all M1 tests green** (`make c-test`).
 **Commit:** `feat(lib): T10 rollback engine`
 
 ---

@@ -20,7 +20,7 @@ TNA_OBJ := $(LIB_DIR)/tweetnacl.o
 TEST_SRC := $(wildcard firmware/lib/test/test_*.c)
 TEST_BIN := $(patsubst firmware/lib/test/%.c,$(TEST_DIR)/%,$(TEST_SRC))
 
-.PHONY: all host-test c-test py-test fixtures clean target help
+.PHONY: all host-test c-test py-test fixtures clean target help test-%
 
 all: host-test
 
@@ -56,6 +56,11 @@ c-test: $(TEST_BIN)
 		./$$t || fail=1; \
 	done; \
 	if [ $$fail -ne 0 ]; then echo "C tests FAILED (expected until T01-T10 are done)"; exit 1; fi
+
+# `make test-journal` builds and runs exactly one C test binary.
+test-%:
+	@$(MAKE) --no-print-directory $(TEST_DIR)/test_$*
+	@./$(TEST_DIR)/test_$*
 
 py-test:
 	$(PYTHON) -m pytest host/tests -q

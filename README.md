@@ -29,7 +29,7 @@ bundle.tsb ──► otad ──► verify (Ed25519) ──► stage inactive sl
 - **Trial boot + auto-rollback** — a new slot must prove itself; failure
   reverts automatically, no human intervention.
 - **Signed bundles** — Ed25519 + SHA-512, anti-rollback version floor.
-- **Evidence export** — signed history for auditors (UN R156 / IEC 62304).
+- **Evidence export** — tamper-evident history for auditors (UN R156 / IEC 62304).
 
 ## Repository map
 

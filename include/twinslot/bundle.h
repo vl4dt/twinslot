@@ -22,10 +22,10 @@ typedef struct {
 int ts_bundle_verify_file(const char *path, const uint8_t trusted_pk[32],
                           ts_bundle_info_t *info);
 
-/* Same, but also enforces anti-rollback against the current version:
- * info.version must be > info.min_version and != current_version
- * (downgrade to an older version is rejected by the caller per SPEC FR-1;
- * this helper validates the floor). */
+/* Enforce the version policy from SPEC FR-1:
+ *   info.version must be > info.min_version;
+ *   if current_version != NULL, info.version must be > current_version.
+ * Returns TS_OK or TS_E_VERSION. */
 int ts_bundle_check_version(const ts_bundle_info_t *info,
                             const char *current_version);
 
