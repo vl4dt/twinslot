@@ -60,7 +60,7 @@ and FORMATS §2.1.
 **Accept:** `pytest host/tests/test_bundle.py -q` green (all cases).
 **Commit:** `feat(bundle): T05 pack and verify`
 
-### [ ] T06 — Fixtures + trusted key generation · deps: T05 · ~45 min
+### [x] T06 — Fixtures + trusted key generation · deps: T05 · ~45 min
 **Steps:** implement the bodies of `scripts/gen-fixtures.py` and
 `scripts/gen-trusted-key.py` (already wired into `make fixtures`); generate
 the five fixture bundles + `trusted_key.c`; commit fixtures.
